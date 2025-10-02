@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLD TYPIST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GOLD TYPIST</h1>
+            <p class="subtitle">Test your typing speed and accuracy</p> 
+            
+            <div class="test-options">
+                <div class="option-group">
+                    <span class="option-label">time</span>
+                    <div class="time-options">
+                        <button class="time-btn" data-time="15">15</button>
+                        <button class="time-btn active" data-time="30">30</button>
+                        <button class="time-btn" data-time="60">60</button>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <span class="option-label">punctuation</span>
+                    <button class="option-btn" id="punctuationBtn" data-active="false">off</button>
+                </div>
+                <div class="option-group">
+                    <span class="option-label">numbers</span>
+                    <button class="option-btn" id="numbersBtn" data-active="false">off</button>
+                </div>
+                <div class="option-group">
+                    <span class="option-label">language</span>
+                    <button class="option-btn active" id="languageBtn">english</button>
+                </div>
+                <div class="option-group">
+                    <span class="option-label">code</span>
+                    <div class="dropdown" id="codeDropdown">
+                        <button class="option-btn" id="codeBtn">off</button>
+                        <div class="dropdown-content" id="codeDropdownContent">
+                            <div class="dropdown-item" data-lang="html">html</div>
+                            <div class="dropdown-item" data-lang="css">css</div>
+                            <div class="dropdown-item" data-lang="javascript">javascript</div>
+                            <div class="dropdown-item" data-lang="python">python</div>
+                            <div class="dropdown-item" data-lang="java">java</div>
+                            <div class="dropdown-item" data-lang="cpp">c++</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="option-group">
+                    <span class="option-label">Theme</span>
+                    <div class="dropdown" id="moodDropdown">
+                        <button class="option-btn active" id="moodBtn">calm</button> 
+                        <div class="dropdown-content" id="moodDropdownContent">
+                            <div class="dropdown-item" data-mood="calm">calm</div>
+                            <div class="dropdown-item" data-mood="energetic">energetic</div>
+                            <div class="dropdown-item" data-mood="focused">focused</div>
+                            <div class="dropdown-item" data-mood="creative">creative</div>
+                            <div class="dropdown-item" data-mood="dark">dark</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="test-area">
+                <div class="text-display" id="textDisplay">
+                </div>
+
+                <input 
+                    type="text" 
+                    id="typingInput" 
+                    style="position: absolute; left: -9999px; opacity: 0;"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                />
+
+                <div class="stats" id="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Time:</span>
+                        <span class="stat-value" id="timer">0s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">WPM:</span>
+                        <span class="stat-value" id="wpm">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Accuracy:</span>
+                        <span class="stat-value" id="accuracy">100%</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="restartBtn" class="btn">New Test</button>
+                    <button id="resetTextBtn" class="btn">Reset Text</button>
+                </div>
+
+                <div class="results-modal" id="resultsModal">
+                    <div class="modal-content">
+                        <h2>Test Complete!</h2>
+                        <div class="final-stats">
+                            <div class="final-stat">
+                                <span class="final-label">Words Per Minute</span>
+                                <span class="final-value" id="finalWpm">0</span>
+                            </div>
+                            <div class="final-stat">
+                                <span class="final-label">Accuracy</span>
+                                <span class="final-value" id="finalAccuracy">100%</span>
+                            </div>
+                            <div class="final-stat">
+                                <span class="final-label">Time</span>
+                                <span class="final-value" id="finalTime">0s</span>
+                            </div>
+                        </div>
+                        <button id="newTestBtn" class="btn btn-primary">Start New Test</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 GOLD TYPIST </p>
+        </footer> 
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
